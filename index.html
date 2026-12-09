@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SAT Study Stopwatch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='12' width='22' height='8' rx='1' fill='%23f5c518' transform='rotate(-35 16 16)'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%231c2a44'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-anim="medium">
+<canvas id="bg"></canvas>
+<canvas id="fx"></canvas>
+
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <svg class="pencil" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-35 32 32)"><rect x="6" y="26" width="40" height="12" fill="#f5c518" stroke="#1c2a44" stroke-width="2"/><rect x="2" y="26" width="7" height="12" fill="#e98aa0" stroke="#1c2a44" stroke-width="2"/><rect x="8" y="26" width="4" height="12" fill="#b9bcc4" stroke="#1c2a44" stroke-width="2"/><path d="M46 26 L60 32 L46 38 Z" fill="#f3dcb0" stroke="#1c2a44" stroke-width="2"/><path d="M56 30 L60 32 L56 34 Z" fill="#1c2a44"/></g></svg>
+      <div>
+        <h1>SAT <span>Study Stopwatch</span></h1>
+        <div class="sub" id="sub">Fill in every bubble. Earn every point.</div>
+      </div>
+    </div>
+    <div class="readouts">
+      <div class="ro"><label>Total studied</label><b id="grand-total">00:00:00</b></div>
+      <div class="ro"><label>Today</label><b id="grand-today">00:00:00</b></div>
+      <div class="ro"><label>Test day</label><b id="days-left">—</b></div>
+      <div class="ro"><label>Goal score</label><b id="goal-score">—</b></div>
+      <button id="settings-btn" class="icon-btn" title="Settings (S)">⚙</button>
+      <button id="sound-btn" class="icon-btn" title="Sound (M)">🔊</button>
+    </div>
+  </header>
+
+  <section class="daily">
+    <div class="daily-label"><span>Today's goal</span><b id="daily-text">0 / 60 min</b></div>
+    <div class="daily-bar"><div id="daily-fill"></div></div>
+    <div id="split-bar" class="split-bar" title="How your time is split across subjects"></div>
+  </section>
+
+  <section id="ptest" class="ptest">
+    <div class="pt-head">
+      <div>
+        <div class="pt-kicker">Practice test timer · digital SAT timing</div>
+        <div class="pt-name" id="pt-name">Reading and Writing · Module 1</div>
+      </div>
+      <div class="pt-clock" id="pt-clock">32:00</div>
+      <div class="pt-btns">
+        <button id="pt-go" class="btn go">Start test</button>
+        <button id="pt-next" class="btn ghost" title="Skip to the next section">Next section</button>
+        <button id="pt-end" class="btn ghost" title="End and log this test">End test</button>
+      </div>
+    </div>
+    <div class="pt-steps" id="pt-steps"></div>
+    <div class="pt-foot" id="pt-foot">Practice tests completed: 0</div>
+  </section>
+
+  <main id="cards"></main>
+  <div id="empty" class="empty" hidden>
+    <p>No subjects yet.</p>
+    <button id="empty-add" class="btn go">+ Add what you're studying</button>
+  </div>
+
+  <div class="hint">Keys: <kbd>1</kbd>–<kbd>9</kbd> toggle timers · <kbd>Space</kbd> stop all · <kbd>P</kbd> practice test start/pause · <kbd>S</kbd> settings · <kbd>M</kbd> mute. Timers keep running even if you close the tab.</div>
+  <footer class="foot">Unofficial study tool. Not affiliated with or endorsed by College Board. SAT® is a registered trademark of College Board.</footer>
+</div>
+
+<div id="toasts"></div>
+<div id="quote"><div class="q-text"></div><div class="q-by"></div></div>
+
+<div id="settings" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="set-title">
+    <div class="sheet-head"><h2 id="set-title">Settings</h2><button id="settings-close" class="icon-btn" title="Close">✕</button></div>
+    <p id="welcome" class="welcome" hidden>Welcome! We added the usual SAT subjects. Rename, add or remove them, then set your test date and goal score.</p>
+    <section>
+      <h3>Subjects</h3>
+      <div id="subject-list"></div>
+      <button id="add-subject" class="btn ghost">+ Add subject</button>
+    </section>
+    <section class="grid2">
+      <label>Test date <input type="date" id="set-date" /></label>
+      <label>Goal score <input type="number" id="set-goal" min="400" max="1600" step="10" placeholder="e.g. 1450" /></label>
+      <label>Daily study goal (minutes) <input type="number" id="set-daily" min="5" max="720" step="5" /></label>
+    </section>
+    <section>
+      <h3>Animation level</h3>
+      <div class="seg" id="anim-seg">
+        <button data-level="none">None</button><button data-level="minimal">Minimal</button><button data-level="medium">Medium</button><button data-level="crazy">Crazy</button>
+      </div>
+      <p class="muted" id="anim-desc"></p>
+    </section>
+    <div class="sheet-foot"><button id="settings-done" class="btn go">Done</button></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
